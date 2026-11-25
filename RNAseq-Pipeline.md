@@ -83,7 +83,8 @@ To ensure the quality of reads after trimming, use Fastqc again for the new pair
 
 To ensure the quality of reads after trimming, use Fastqc again for the new paired files.
 
-### Results for fastqc. For this example the quality was good. So we didn't have to trim
+
+Results for fastqc. For this example the quality was good. So we didn't have to trim
 
 ```
 C_DPI1_R1_1_fastqc.html  C_DPI1_R2_2_fastqc.html  C_DPI2_R1_1_fastqc.html  C_DPI2_R3_1_fastqc.html
