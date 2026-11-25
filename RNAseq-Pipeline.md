@@ -38,7 +38,7 @@ get -r G1_DPI2_R3
 ```
 May be we have to close the terminal before starting again. May be it is to disconnect with them and to work on our own folder. Check again.
 
-###Quality Control
+### Quality Control
 
 To see what modules we have, make sure to use the newer version
 
