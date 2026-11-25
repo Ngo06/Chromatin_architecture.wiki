@@ -177,4 +177,6 @@ To view the generated file after running
 less star_index.sh
 ```
 
+### Mapping to Reference Genome
+
 
