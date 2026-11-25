@@ -82,3 +82,98 @@ Drop reads below the 36 bases long (MINLEN:36).
 To ensure the quality of reads after trimming, use Fastqc again for the new paired files.
 
 To ensure the quality of reads after trimming, use Fastqc again for the new paired files.
+
+### Results for fastqc. For this example the quality was good. So we didn't have to trim
+
+```
+C_DPI1_R1_1_fastqc.html  C_DPI1_R2_2_fastqc.html  C_DPI2_R1_1_fastqc.html  C_DPI2_R3_1_fastqc.html
+C_DPI1_R1_1_fastqc.zip   C_DPI1_R2_2_fastqc.zip   C_DPI2_R1_1_fastqc.zip   C_DPI2_R3_1_fastqc.zip
+C_DPI1_R1_2_fastqc.html  C_DPI1_R3_1_fastqc.html  C_DPI2_R2_1_fastqc.html  C_DPI2_R3_2_fastqc.html
+C_DPI1_R1_2_fastqc.zip   C_DPI1_R3_1_fastqc.zip   C_DPI2_R2_1_fastqc.zip   C_DPI2_R3_2_fastqc.zip
+C_DPI1_R2_1_fastqc.html  C_DPI1_R3_2_fastqc.html  C_DPI2_R2_2_fastqc.html
+C_DPI1_R2_1_fastqc.zip   C_DPI1_R3_2_fastqc.zip   C_DPI2_R2_2_fastqc.zip
+```
+
+### Indexing Reference Genome
+
+For soybean reference genome, I can try downloading by this way
+
+```
+For soybean data link, 
+Old SoyBase -> DATA -> Glycine max datastore
+for the gff file, go to following file direction and to get copy address type Control+click. Same for fna file follow the link for it.
+```
+
+wget the download address(check from SoyBase first for the address)
+
+```
+wget https://data.soybase.org/Glycine/max/annotations/Wm82.gnm4.ann1.T8TQ/glyma.Wm82.gnm4.ann1.T8TQ.gene_models_main.gff3.gz
+```
+
+Then unzip through files before using:
+
+```
+gunzip file name
+Eg:
+gunzip glyma.Wm82.gnm4.4PTR.genome_main.fna.gz
+gunzip glyma.Wm82.gnm4.ann1.T8TQ.gene_models_main.gff3.gz
+```
+
+But for Soybean, the already used one in lab is preferred. Download that and take that to terminal
+
+```
+https://drive.google.com/file/d/12KBzmpLwmi5L-w_rEqEgy9zhMXMvtJTC/view?usp=drive_web
+```
+```
+https://drive.google.com/file/d/1DAddN2XCN5DAvXD8NdkOYMX4YNlQVFxJ/view?usp=drive_web
+```
+
+Check the latest STAR in github
+```
+https://github.com/alexdobin/STAR
+```
+
+To index reference genome
+
+```
+vi star_index.sh
+```
+
+inside that
+
+```
+#!/bin/bash
+#SBATCH -A ACF-UTK0011
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --time=4:00:00
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH -e %j.err
+#SBATCH -o %j.out
+
+module load samtools/1.14
+
+/lustre/isaac24/scratch/nghosh2/RNASEQ_IOWA/Reference_Genome/STAR-2.7.11b/STAR/source/STAR \
+--runThreadN 5 \
+--runMode genomeGenerate \
+--genomeDir /lustre/isaac24/scratch/nghosh2/RNASEQ_IOWA/Reference_Genome/STAR_index \
+--genomeFastaFiles /lustre/isaac24/scratch/nghosh2/RNASEQ_IOWA/Reference_Genome/glyma.Wm82.gnm4.4PTR.genome_main.fna \
+--sjdbGTFfile /lustre/isaac24/scratch/nghosh2/RNASEQ_IOWA/Reference_Genome/completed_exon_model_with_genes.gtf \
+--genomeSAindexNbases 13 \
+--sjdbOverhang 125
+
+```
+
+To run
+```
+sbatch star_index.sh
+```
+
+To view the generated file after running
+
+```
+less star_index.sh
+```
+
+
